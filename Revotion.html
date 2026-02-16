@@ -1,0 +1,1476 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Renovation Services - Arumugam Construction</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #ff6b35;
+            --secondary-color: #004e89;
+            --dark-color: #1a1a2e;
+            --light-color: #f4f4f4;
+            --accent-color: #ffa600;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            color: #333;
+        }
+        
+        /* Navbar Styles */
+        .navbar {
+            background: rgba(0, 0, 0, 0.9) !important;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            padding: 1rem 0;
+        }
+        
+        .navbar.scrolled {
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+        
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(white) !important;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .navbar-nav .nav-link {
+            color: #fff !important;
+            margin: 0 15px;
+            font-weight: 500;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+        
+        .navbar-nav .nav-link:hover::after,
+        .navbar-nav .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .navbar-nav .nav-link.active {
+            color: var(--primary-color) !important;
+        }
+        
+        /* Dropdown Styles */
+        .dropdown-menu {
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 10px 0;
+            margin-top: 10px;
+            animation: fadeInDown 0.3s ease;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .dropdown-item {
+            color: #fff;
+            padding: 8px 25px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+        
+        .dropdown-item:hover {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: #fff;
+            padding-left: 30px;
+        }
+        
+        .dropdown-divider {
+            border-top-color: rgba(255,255,255,0.1);
+        }
+        
+        @media (max-width: 991px) {
+            .dropdown-menu {
+                background: transparent;
+                border: none;
+                padding-left: 30px;
+            }
+            
+            .dropdown-item {
+                color: #fff;
+                padding: 5px 15px;
+            }
+            
+            .dropdown-item:hover {
+                background: rgba(255,107,53,0.2);
+                padding-left: 20px;
+            }
+        }
+        
+        /* Page Header */
+        .page-header {
+            height: 50vh;
+            background: linear-gradient(135deg, rgba(0,78,137,0.95), rgba(255,107,53,0.9)), 
+                        url('https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=1600') center/cover no-repeat fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 76px;
+        }
+        
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.1"><path d="M10,50 Q30,30 50,50 T90,50" stroke="white" fill="none" stroke-width="2"/></svg>');
+            background-size: 100px 100px;
+            animation: moveBackground 20s linear infinite;
+        }
+        
+        @keyframes moveBackground {
+            0% { background-position: 0 0; }
+            100% { background-position: 100px 100px; }
+        }
+        
+        .page-header-content {
+            text-align: center;
+            color: #fff;
+            z-index: 2;
+        }
+        
+        .page-header-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+            animation: fadeInUp 1s ease;
+        }
+        
+        .page-header-content .breadcrumb {
+            background: transparent;
+            justify-content: center;
+            animation: fadeInUp 1.2s ease;
+        }
+        
+        .page-header-content .breadcrumb-item,
+        .page-header-content .breadcrumb-item a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 1.1rem;
+        }
+        
+        .page-header-content .breadcrumb-item.active {
+            color: #fff;
+        }
+        
+        .page-header-content .breadcrumb-item a:hover {
+            color: var(--primary-color);
+        }
+        
+        .breadcrumb-item+.breadcrumb-item::before {
+            color: rgba(255,255,255,0.5);
+        }
+        
+        /* Section Styles */
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            color: var(--dark-color);
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: var(--primary-color);
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+        
+        .section-title.text-white::after {
+            background: var(--accent-color);
+        }
+        
+        .section-title.text-white {
+            color: #fff !important;
+        }
+        
+        /* Service Intro */
+        .service-intro {
+            padding: 80px 0;
+            background: #fff;
+        }
+        
+        .intro-img {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            position: relative;
+            height: 500px;
+        }
+        
+        .intro-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .intro-img:hover img {
+            transform: scale(1.1);
+        }
+        
+        .intro-img::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 10px;
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        .intro-content {
+            padding-left: 30px;
+        }
+        
+        .intro-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        .intro-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 1.5rem;
+        }
+        
+        .intro-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 2rem;
+        }
+        
+        .intro-features span {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+        
+        .intro-features i {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+        
+        /* Renovation Types */
+        .renovation-types {
+            padding: 80px 0;
+            background: var(--light-color);
+        }
+        
+        .renovation-card {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .renovation-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        
+        .renovation-img {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .renovation-card:hover .renovation-img {
+            transform: scale(1.1);
+        }
+        
+        .renovation-info {
+            padding: 25px;
+            position: relative;
+        }
+        
+        .renovation-info h4 {
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+            font-size: 1.3rem;
+        }
+        
+        .renovation-info p {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .renovation-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .renovation-tag {
+            background: var(--light-color);
+            color: var(--dark-color);
+            padding: 5px 15px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .renovation-tag:hover {
+            background: var(--primary-color);
+            color: #fff;
+        }
+        
+        /* Process Section */
+        .process-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--secondary-color), var(--dark-color));
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .process-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: rotate 60s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .process-step {
+            text-align: center;
+            padding: 30px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-color);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0 auto 20px;
+            border: 4px solid #fff;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .process-step:hover .step-number {
+            transform: scale(1.1) rotate(360deg);
+            background: var(--accent-color);
+        }
+        
+        .process-step h4 {
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+        
+        .process-step p {
+            color: rgba(255,255,255,0.8);
+            line-height: 1.6;
+        }
+        
+        /* Before/After Section */
+        .before-after {
+            padding: 80px 0;
+            background: #fff;
+        }
+        
+        .comparison-card {
+            background: var(--light-color);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .comparison-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .comparison-img {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .comparison-img img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+        
+        .comparison-label {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--primary-color);
+            color: #fff;
+            padding: 5px 15px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .comparison-label.after {
+            left: auto;
+            right: 10px;
+            background: var(--secondary-color);
+        }
+        
+        .comparison-card h5 {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+        
+        .comparison-card p {
+            color: #666;
+            margin: 0;
+        }
+        
+        /* Features Section */
+        .features-section {
+            padding: 80px 0;
+            background: var(--light-color);
+        }
+        
+        .feature-box {
+            text-align: center;
+            padding: 40px 30px;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+        }
+        
+        .feature-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: #fff;
+            font-size: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-box:hover .feature-icon {
+            transform: rotateY(180deg);
+        }
+        
+        .feature-box h4 {
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+        
+        .feature-box p {
+            color: #666;
+            line-height: 1.6;
+            margin: 0;
+        }
+        
+        /* Testimonials Section */
+        .testimonials-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--secondary-color), var(--dark-color));
+            position: relative;
+        }
+        
+        .testimonial-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 15px;
+            padding: 30px;
+            color: #fff;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.15);
+        }
+        
+        .testimonial-text {
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .author-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+        }
+        
+        .author-info h6 {
+            margin: 0;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        .author-info p {
+            margin: 0;
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        .rating {
+            color: #ffc107;
+            margin-top: 0.5rem;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: #fff;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.1"><polygon points="0,100 100,0 100,100" fill="white"/></svg>');
+            background-size: 50px 50px;
+        }
+        
+        .cta-section h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .cta-btn {
+            background: var(--dark-color);
+            color: #fff;
+            padding: 15px 50px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+            border: 2px solid transparent;
+        }
+        
+        .cta-btn:hover {
+            background: transparent;
+            border-color: #fff;
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--dark-color);
+            color: #fff;
+            padding: 60px 0 20px;
+        }
+        
+        .footer h5 {
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+        
+        .footer p {
+            color: #aaa;
+            line-height: 1.8;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-color);
+            padding-left: 5px;
+        }
+        
+        .footer-links i {
+            width: 20px;
+            color: var(--primary-color);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary-color);
+            transform: translateY(-5px);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 3rem;
+            padding-top: 2rem;
+            text-align: center;
+            color: #aaa;
+        }
+        
+        /* Scroll to Top Button */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(255,107,53,0.4);
+        }
+        
+        .scroll-top.show {
+            opacity: 1;
+        }
+        
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            background: var(--accent-color);
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Mobile Responsiveness */
+        @media (max-width: 992px) {
+            .intro-content {
+                padding-left: 0;
+                margin-top: 30px;
+            }
+            
+            .process-step {
+                margin-bottom: 30px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .page-header-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .intro-img {
+                height: 350px;
+            }
+            
+            .intro-features {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-section h2 {
+                font-size: 2rem;
+            }
+            
+            .navbar-brand {
+                font-size: 1.3rem;
+            }
+            
+            .testimonial-card {
+                margin: 10px 0;
+            }
+        }
+        
+        /* Loading Animation */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--dark-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+        
+        .loading.hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid rgba(255,107,53,0.3);
+            border-top-color: var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Floating Animation */
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Navbar with Dropdown -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">construction</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="intex.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="service.html" id="servicesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Services
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+                            <li><a class="dropdown-item" href="constrution section.html"><i class="fas fa-building me-2"></i>Construction</a></li>
+                            <li><a class="dropdown-item" href="interior.html"><i class="fas fa-paint-roller me-2"></i>Interior Design</a></li>
+                            <li><a class="dropdown-item" href="Revotion.html"><i class="fas fa-tools me-2"></i>Renovation</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="service.html"><i class="fas fa-list me-2"></i>All Services</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="project.html">Projects</a>
+                    </li>
+                   
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="page-header-content">
+            <h1 data-aos="fade-up">Renovation Services</h1>
+            <nav aria-label="breadcrumb" data-aos="fade-up" data-aos-delay="100">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                    <li class="breadcrumb-item"><a href="services.html">Services</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Renovation</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Service Intro -->
+    <section class="service-intro">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="intro-img">
+                        <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800" alt="Renovation Services">
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="intro-content">
+                        <h2>Transform Your Space with Expert Renovation</h2>
+                        <p>At Arumugam Construction, we breathe new life into existing spaces. Whether you're looking to modernize your home, update your office, or restore a heritage property, our renovation experts deliver stunning transformations that combine aesthetics with functionality.</p>
+                        <p>With over 28 years of experience and hundreds of successful renovation projects, we understand the unique challenges of renovation work. Our team ensures minimal disruption to your daily life while maximizing the impact of your renovation.</p>
+                        
+                        <div class="intro-features">
+                            <span><i class="fas fa-check-circle"></i> 500+ Projects</span>
+                            <span><i class="fas fa-check-circle"></i> 28+ Years Experience</span>
+                            <span><i class="fas fa-check-circle"></i> Expert Craftsmen</span>
+                            <span><i class="fas fa-check-circle"></i> Quality Materials</span>
+                            <span><i class="fas fa-check-circle"></i> On-Time Delivery</span>
+                            <span><i class="fas fa-check-circle"></i> Warranty Included</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Renovation Types -->
+    <section class="renovation-types">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Our Renovation Services</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="renovation-card">
+                        <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800" alt="Full Home Renovation" class="renovation-img">
+                        <div class="renovation-info">
+                            <h4>Full Home Renovation</h4>
+                            <p>Complete transformation of your entire home interior and exterior. From structural changes to final finishes, we handle everything.</p>
+                            <div class="renovation-tags">
+                                <span class="renovation-tag">Structural</span>
+                                <span class="renovation-tag">Interior</span>
+                                <span class="renovation-tag">Exterior</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="renovation-card">
+                        <img src="https://images.unsplash.com/photo-1556912167-f556f1f39fdf?w=800" alt="Kitchen Renovation" class="renovation-img">
+                        <div class="renovation-info">
+                            <h4>Kitchen Renovation</h4>
+                            <p>Transform your kitchen into a modern, functional space with custom cabinetry, premium countertops, and smart storage solutions.</p>
+                            <div class="renovation-tags">
+                                <span class="renovation-tag">Cabinetry</span>
+                                <span class="renovation-tag">Countertops</span>
+                                <span class="renovation-tag">Appliances</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="renovation-card">
+                        <img src="https://images.unsplash.com/photo-1584622781564-1d987f7333c1?w=800" alt="Bathroom Renovation" class="renovation-img">
+                        <div class="renovation-info">
+                            <h4>Bathroom Renovation</h4>
+                            <p>Create a spa-like retreat with modern fixtures, elegant tiles, and efficient plumbing. Custom vanities and lighting included.</p>
+                            <div class="renovation-tags">
+                                <span class="renovation-tag">Fixtures</span>
+                                <span class="renovation-tag">Tiles</span>
+                                <span class="renovation-tag">Vanities</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="renovation-card">
+                        <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800" alt="Basement Renovation" class="renovation-img">
+                        <div class="renovation-info">
+                            <h4>Basement Renovation</h4>
+                            <p>Convert your basement into a livable space - home theater, game room, office, or additional living area with proper waterproofing.</p>
+                            <div class="renovation-tags">
+                                <span class="renovation-tag">Waterproofing</span>
+                                <span class="renovation-tag">Insulation</span>
+                                <span class="renovation-tag">Finishing</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+                    <div class="renovation-card">
+                        <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800" alt="Office Renovation" class="renovation-img">
+                        <div class="renovation-info">
+                            <h4>Office Renovation</h4>
+                            <p>Modernize your workplace with efficient layouts, ergonomic designs, and professional aesthetics that boost productivity.</p>
+                            <div class="renovation-tags">
+                                <span class="renovation-tag">Layout</span>
+                                <span class="renovation-tag">Ergonomics</span>
+                                <span class="renovation-tag">Lighting</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
+                    <div class="renovation-card">
+                        <img src="https://images.unsplash.com/photo-1600573472591-ee6b68d14c68?w=800" alt="Heritage Restoration" class="renovation-img">
+                        <div class="renovation-info">
+                            <h4>Heritage Restoration</h4>
+                            <p>Expert restoration of heritage properties while preserving original character and incorporating modern amenities.</p>
+                            <div class="renovation-tags">
+                                <span class="renovation-tag">Preservation</span>
+                                <span class="renovation-tag">Restoration</span>
+                                <span class="renovation-tag">Modernization</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Renovate Section -->
+    <section class="features-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Why Renovate with Us?</h2>
+            <div class="row">
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h4>Minimal Disruption</h4>
+                        <p>We plan our work to minimize disturbance to your daily life with efficient scheduling and clean worksites.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <h4>Quality Materials</h4>
+                        <p>We use only premium materials from trusted suppliers to ensure lasting beauty and durability.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h4>Expert Team</h4>
+                        <p>Our skilled craftsmen have years of experience in renovation work across all project types.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4>Warranty</h4>
+                        <p>All our renovation work comes with comprehensive warranty for your peace of mind.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Before/After Section -->
+    <section class="before-after">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Recent Transformations</h2>
+            <div class="row">
+                <div class="col-lg-6" data-aos="fade-right" data-aos-delay="100">
+                    <div class="comparison-card">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="comparison-img">
+                                    <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=600" alt="Before Renovation">
+                                    <span class="comparison-label">Before</span>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="comparison-img">
+                                    <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=600" alt="After Renovation">
+                                    <span class="comparison-label after">After</span>
+                                </div>
+                            </div>
+                        </div>
+                        <h5>Modern Kitchen Makeover</h5>
+                        <p>Complete kitchen renovation with custom cabinetry and island</p>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+                    <div class="comparison-card">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="comparison-img">
+                                    <img src="https://images.unsplash.com/photo-1584622781564-1d987f7333c1?w=600" alt="Before Renovation">
+                                    <span class="comparison-label">Before</span>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="comparison-img">
+                                    <img src="https://images.unsplash.com/photo-1556912167-f556f1f39fdf?w=600" alt="After Renovation">
+                                    <span class="comparison-label after">After</span>
+                                </div>
+                            </div>
+                        </div>
+                        <h5>Luxury Bathroom Upgrade</h5>
+                        <p>Spa-like bathroom with premium fixtures and modern tiles</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Renovation Process -->
+    <section class="process-section">
+        <div class="container">
+            <h2 class="section-title text-white" data-aos="fade-up">Our Renovation Process</h2>
+            <div class="row">
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <h4>Consultation</h4>
+                        <p>Free on-site assessment and discussion of your renovation goals and budget</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <h4>Design & Planning</h4>
+                        <p>Detailed plans, material selection, and accurate cost estimation</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <h4>Execution</h4>
+                        <p>Professional renovation work with regular quality checks</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <h4>Final Reveal</h4>
+                        <p>Final inspection and handover of your beautifully renovated space</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section">
+        <div class="container">
+            <h2 class="section-title text-white" data-aos="fade-up">What Our Clients Say</h2>
+            <div class="row">
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"Arumugam Construction transformed our outdated kitchen into a modern masterpiece. The team was professional, punctual, and paid attention to every detail. Highly recommended!"</p>
+                        <div class="testimonial-author">
+                            <div class="author-img">SM</div>
+                            <div class="author-info">
+                                <h6>Sunita Menon</h6>
+                                <p>Homeowner, Chennai</p>
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"We hired them for our office renovation and couldn't be happier. They completed the project on time, within budget, and the quality of work is exceptional. Our team loves the new space!"</p>
+                        <div class="testimonial-author">
+                            <div class="author-img">RK</div>
+                            <div class="author-info">
+                                <h6>Rahul Kapoor</h6>
+                                <p>Business Owner, Bangalore</p>
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"The bathroom renovation exceeded our expectations. The team was clean, respectful, and the finished product is stunning. We're already planning our next project with them!"</p>
+                        <div class="testimonial-author">
+                            <div class="author-img">AP</div>
+                            <div class="author-info">
+                                <h6>Anita Prasad</h6>
+                                <p>Homeowner, Coimbatore</p>
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 data-aos="fade-up">Ready to Transform Your Space?</h2>
+            <p data-aos="fade-up" data-aos-delay="100">Get a free consultation and estimate for your renovation project</p>
+            <a href="contact.html" class="cta-btn" data-aos="fade-up" data-aos-delay="200">Schedule Free Consultation</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5>About Arumugam Construction</h5>
+                    <p>Building dreams into reality since 1995. We are committed to delivering excellence in every project through quality craftsmanship, innovative design, and unwavering dedication.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Our Services</h5>
+                    <ul class="footer-links">
+                        <li><a href="construction.html"><i class="fas fa-building me-2"></i>Construction</a></li>
+                        <li><a href="interior.html"><i class="fas fa-paint-roller me-2"></i>Interior Design</a></li>
+                        <li><a href="renovation.html"><i class="fas fa-tools me-2"></i>Renovation</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Contact Info</h5>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt me-2"></i> 123 Construction Avenue, T Nagar, Chennai - 600017</li>
+                        <li><i class="fas fa-phone me-2"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-envelope me-2"></i> info@arumugamconstruction.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Arumugam Construction. All Rights Reserved. | Designed with Excellence</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Loading Screen
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loading').classList.add('hide');
+            }, 1000);
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            const scrollTopBtn = document.getElementById('scrollTop');
+            
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.add('show');
+            } else {
+                scrollTopBtn.classList.remove('show');
+            }
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll to Top
+        document.getElementById('scrollTop').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Add active class to current nav item
+        const currentPage = window.location.pathname.split('/').pop();
+        const navLinks = document.querySelectorAll('.navbar-nav .nav-link, .dropdown-item');
+        
+        navLinks.forEach(link => {
+            const linkPage = link.getAttribute('href');
+            if (linkPage === currentPage) {
+                link.classList.add('active');
+            }
+        });
+
+        // Parallax effect for header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.page-header');
+            const scrolled = window.pageYOffset;
+            header.style.backgroundPositionY = (scrolled * 0.5) + 'px';
+        });
+
+        // Counter Animation for stats (if needed)
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target + '+';
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current) + '+';
+                }
+            }, 20);
+        }
+
+        // Hover effect for renovation cards
+        document.querySelectorAll('.renovation-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Dropdown hover for desktop
+        if (window.innerWidth > 991) {
+            const dropdowns = document.querySelectorAll('.dropdown');
+            dropdowns.forEach(dropdown => {
+                dropdown.addEventListener('mouseenter', function() {
+                    this.querySelector('.dropdown-menu').classList.add('show');
+                });
+                
+                dropdown.addEventListener('mouseleave', function() {
+                    this.querySelector('.dropdown-menu').classList.remove('show');
+                });
+            });
+        }
+    </script>
+</body>
+</html>
